@@ -1,15 +1,11 @@
 <?php
 
-// A class is a template. Every game we make from it is an object.
 class Game
 {
-    // 3 private properties: they can only be changed from inside this class
     private $naam;
     private $prijs;
     private $downloads;
 
-    // The constructor runs automatically when we write: new Game(...)
-    // It puts the values into the properties. $this means "this object".
     public function __construct($naam, $prijs, $downloads)
     {
         $this->naam = $naam;
@@ -17,26 +13,22 @@ class Game
         $this->downloads = $downloads;
     }
 
-    // Changes a private property from inside the class: price - 5
     public function korting()
     {
         $this->prijs = $this->prijs - 5;
     }
 
-    // Changes a private property from inside the class: downloads + 100
     public function download()
     {
         $this->downloads = $this->downloads + 100;
     }
 
-    // Shows the game on the screen. The dot joins the text together.
     public function toon()
     {
         echo $this->naam . " - " . $this->prijs . " euro - " . $this->downloads . " downloads<br>";
     }
 }
 
-// An array with 5 game objects
 $games = [
     new Game("Minecraft", 30, 1500),
     new Game("GTA V", 40, 2300),
@@ -45,13 +37,10 @@ $games = [
     new Game("Stardew Valley", 15, 400),
 ];
 
-// Loop 1: show all games BEFORE the changes
-// foreach takes the games one by one and stops after the last one
 foreach ($games as $game) {
     $game->toon();
 }
 
-// Loop 2: change 2 of the 3 properties of every game (price and downloads)
 foreach ($games as $game) {
     $game->korting();
     $game->download();
@@ -59,7 +48,6 @@ foreach ($games as $game) {
 
 echo "<br>";
 
-// Loop 3: show all games AFTER the changes, so you can see the difference
 foreach ($games as $game) {
     $game->toon();
 }
