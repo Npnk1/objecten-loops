@@ -2,13 +2,31 @@
 
 class Game
 {
-    public function __construct(private string $naam, private float $prijs, private int $downloads) {}
+    private $naam;
+    private $prijs;
+    private $downloads;
 
-    public function korting() { $this->prijs *= 0.8; }
+    public function __construct($naam, $prijs, $downloads)
+    {
+        $this->naam = $naam;
+        $this->prijs = $prijs;
+        $this->downloads = $downloads;
+    }
 
-    public function download() { $this->downloads += 100; }
+    public function korting()
+    {
+        $this->prijs = $this->prijs - 5;
+    }
 
-    public function toon() { echo "$this->naam - €$this->prijs - $this->downloads downloads<br>"; }
+    public function download()
+    {
+        $this->downloads = $this->downloads + 100;
+    }
+
+    public function toon()
+    {
+        echo $this->naam . " - " . $this->prijs . " euro - " . $this->downloads . " downloads<br>";
+    }
 }
 
 $games = [
@@ -19,7 +37,9 @@ $games = [
     new Game("Stardew Valley", 15, 400),
 ];
 
-foreach ($games as $game) $game->toon();
+foreach ($games as $game) {
+    $game->toon();
+}
 
 foreach ($games as $game) {
     $game->korting();
@@ -27,4 +47,7 @@ foreach ($games as $game) {
 }
 
 echo "<br>";
-foreach ($games as $game) $game->toon();
+
+foreach ($games as $game) {
+    $game->toon();
+}
